@@ -2,22 +2,37 @@ import React, { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { addChildren } from "../api/personAPI";
+import { addChildren, addSpouse } from "../api/personAPI";
 
 export default function AddPersonModal({ open, onClose, parent }) {
-  const [form, setForm] = useState({ name: "", birthYear: "", gender: "male" });
+  const [form, setForm] = useState({
+    name: "",
+    birthYear: "",
+    gender: "male",
+    member: "children"
+  });
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  console.log(parent);
-  
+  console.log(form);
+
 
   const handleSubmit = async () => {
-    const res =await addChildren(parent._id, form);
-    if(res){
-      onClose();
-      window.location.reload(); 
-    }else{
-      alert("Something went wrong ! Please try again")
+    if (form?.member == "spouse") {
+      const res = await addSpouse(parent._id, form);
+      if (res) {
+        onClose();
+        window.location.reload();
+      } else {
+        alert("Something went wrong ! Please try again")
+      }
+    } else {
+      const res = await addChildren(parent._id, form);
+      if (res) {
+        onClose();
+        window.location.reload();
+      } else {
+        alert("Something went wrong ! Please try again")
+      }
     }
   };
 
@@ -28,6 +43,16 @@ export default function AddPersonModal({ open, onClose, parent }) {
           <DialogTitle>Add children Member</DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
+
+          <select
+            name="member"
+            className="w-full border rounded-md p-2"
+            value={form.member}
+            onChange={handleChange}
+          >
+            <option value="children">Children</option>
+            <option value="spouse">Spouse</option>
+          </select>
           <Input
             name="name"
             placeholder="Name"

@@ -3,6 +3,12 @@ export const initialTreeData = {
   name: "Abhishek Kumar",
   birthYear: 2003,
   gender: 'male',
+  spouse: {
+    id: 'parent-1',
+    name: "Abhishekk wife", 
+    birthYear: 1990,
+    gender: 'female',
+  },
   children: [
     {
       id: 'parent-1',
@@ -32,5 +38,5 @@ export const initialTreeData = {
         { id: 'grandparent-2', name: "Abhishek devi", birthYear: 1977, gender: 'female', children: [], parents: [] },
       ],
     }
-  ], 
+  ],
 };

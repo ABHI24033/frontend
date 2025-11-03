@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import FamilyTree from './components/FamilyTree';
-import { initialTreeData } from './assets/data';
 import { fetchFamilyTree } from './api/personAPI';
 
 

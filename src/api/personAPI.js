@@ -23,6 +23,14 @@ export async function addChildren(parentId, data) {
     console.log("Error : ",error);
   }
 }
+export async function addSpouse(id, data) {
+  try {
+    const res=await api.post(`/persons/spouse/${id}`, data);
+    return res;
+  } catch (error) {
+    console.log("Error : ",error);
+  }
+}
 export async function deletePerson(personId){
   try {
     const res=await api.delete(`/persons/${personId}`);
